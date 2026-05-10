@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-module="4">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模組四｜北極海冰：死亡螺旋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="index.html">
+    <span class="mark">❀</span>
+    <span>從櫻花早開到夏季缺電</span>
+  </a>
+  <nav>
+    <a href="index.html#arc">情意弧線</a>
+    <a href="index.html#modules" class="active">五大模組</a>
+    <a href="index.html#philosophy">課程理念</a>
+  </nav>
+</header>
+
+<section class="module-hero">
+  <div class="module-hero__inner">
+    <div class="crumbs">
+      <a href="index.html">首頁</a><span>/</span><a href="index.html#modules">模組</a><span>/</span>模組四
+    </div>
+    <div class="module-hero__num"><span class="num">04</span> 死亡螺旋 · Death Spiral</div>
+    <h1>北極海冰<br>學生親手畫的崩潰</h1>
+    <p class="tagline">
+      整個課程的情意高潮。從模組一的浪漫入口（櫻花）走到模組四的殘酷現實（北極崩潰）。
+      學生不只看圖，要<strong>親手把氣候變遷畫出來</strong>——當一個人類文科生第一次看到自己敲的程式吐出那個螺旋時，那份震撼是任何教師演示都無法取代的。
+    </p>
+    <div class="module-hero__facts">
+      <div class="fact"><div class="label">課程時長</div><div class="value">100–120 分鐘</div></div>
+      <div class="fact"><div class="label">技術重點</div><div class="value">極坐標 · LineCollection · OLS 外推</div></div>
+      <div class="fact"><div class="label">資料源</div><div class="value">NSIDC Sea Ice Index v4（月更新）</div></div>
+      <div class="fact"><div class="label">配套程式</div><div class="value">module4_death_spiral.py</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="data-section">
+  <div class="data-section__inner">
+
+    <div class="data-section__head">
+      <h2>真實資料：自 1979 起每月由衛星量到的死亡螺旋</h2>
+      <span class="src">NSIDC Sea Ice Index v4.0 · 即時下載計算</span>
+    </div>
+
+    <div class="figure-block">
+      <img class="figure-block__image"
+           src="assets/figures/fig4_death_spiral.png"
+           alt="北極海冰死亡螺旋圖：自 1979 年至今的月均海冰範圍極坐標視覺化">
+      <div class="figure-block__caption">
+        <div class="label">圖四｜死亡螺旋</div>
+        <div class="text">
+          極坐標視覺化：每一圈代表一年，半徑為當月海冰範圍（百萬 km²）。
+          從深紫（1979）到亮黃（最新）的色階呈現時間遞進——螺旋整體向圓心退縮，即為「死亡螺旋」。
+        </div>
+      </div>
+    </div>
+
+    <div class="headline-stat">
+      <div class="headline-stat__value">2066</div>
+      <div class="headline-stat__text">
+        以九月海冰最小值的線性外推年份。
+        <strong>1979 年的 7.05 M km² → 2025 年的 4.75 M km²，已下降 32.6%</strong>。
+        誠實提醒：此線性外推太樂觀，IPCC AR6 推估首次「無冰九月」可能在 2050 年前出現。
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">觀測年份</div>
+        <div class="stat-value">1979–2025</div>
+        <div class="stat-note">47 個九月觀測值</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">起始 vs 最新</div>
+        <div class="stat-value">7.05 → 4.75<span class="unit">M km²</span></div>
+        <div class="stat-note">減少約 230 萬 km²（約 6 個台灣）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">每十年下降</div>
+        <div class="stat-value">−0.76<span class="unit">M km²</span></div>
+        <div class="stat-note">線性趨勢；R² = 0.802（強）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">總下降率</div>
+        <div class="stat-value">−32.6<span class="unit">%</span></div>
+        <div class="stat-note">1979 至 2025 年九月最小值</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="mcontent">
+
+  <aside class="toc">
+    <span class="toc__label">本頁章節</span>
+    <a href="#position">一、教學定位</a>
+    <a href="#prep">二、課堂前置準備</a>
+    <a href="#tempo">三、課堂節奏</a>
+    <a href="#tech">四、關鍵技術概念</a>
+    <a href="#qa">五、常見學生提問</a>
+    <a href="#assess">六、評量建議</a>
+    <a href="#advanced">七、進階挑戰</a>
+    <a href="#further">八、延伸閱讀</a>
+  </aside>
+
+  <article class="prose">
+
+    <section id="position">
+      <h2>一、本模組的教學定位</h2>
+      <table>
+        <thead>
+          <tr><th>面向</th><th>本模組的獨特性</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>資料識讀能力域</strong></td><td>使用資料（Using data）——前三模組多為「理解資料」，本模組強調<strong>動手操作</strong></td></tr>
+          <tr><td><strong>核心方法</strong></td><td>極坐標視覺化 + OLS 外推</td></tr>
+          <tr><td><strong>與前幾模組的差異</strong></td><td>學生不只看圖，要<strong>敲程式碼、改參數、除錯</strong>，親手「製造」那張死亡螺旋</td></tr>
+          <tr><td><strong>情意設計</strong></td><td>整個課程的 climax——先讓學生沉浸於視覺衝擊，再以量化迴歸戳破「還很久才會無冰」的安慰</td></tr>
+        </tbody>
+      </table>
+
+      <blockquote>
+        <strong>教學核心理念</strong>：如果前三模組是讓學生「看見」氣候變遷，第四模組要讓他們<strong>親手把氣候變遷「畫出來」</strong>。
+        當一個人類文科生第一次看到自己敲的程式吐出那個螺旋時，那份震撼是任何教師演示都無法取代的。
+        這正呼應 Ridsdale 等人（2015）所強調的「數據操作已成為各行各業的日常流程」。
+      </blockquote>
+    </section>
+
+    <section id="prep">
+      <h2>二、課堂前置準備</h2>
+
+      <h3>2.1 環境</h3>
+      <p>與前三模組相同。Colab 首次執行：</p>
+      <pre><code>!apt-get install -y fonts-noto-cjk -q</code></pre>
+
+      <h3>2.2 資料特性說明</h3>
+      <ul>
+        <li><strong>資料源</strong>：NSIDC Sea Ice Index v4（北半球月均海冰範圍）</li>
+        <li><strong>時間起點</strong>：1979 年 1 月（1978 年 11 月起有資料，但 1979 年起才是完整年份）</li>
+        <li><strong>更新頻率</strong>：月更新。學生每次執行程式都會看到最新資料</li>
+        <li><strong>下載量</strong>：12 個小 CSV 檔，每檔約 2 KB，合計不到 30 KB。速度很快</li>
+      </ul>
+
+      <h3>2.3 背景小知識（教師備課必讀）</h3>
+      <ul>
+        <li><strong>海冰範圍（extent）vs. 面積（area）</strong>：前者包含冰濃度 ≥15% 的所有格點；後者只計入實際冰覆蓋。本模組用 extent，因為歷史序列較一致（area 因衛星盲區變動而有不連續性）。</li>
+        <li><strong>為什麼九月最重要？</strong> 九月是夏末，海冰年度最小值；最能代表「夏季極端狀態」。科學家討論「無冰北極」時，幾乎都指「九月極小值 &lt; 1 百萬 km²」。</li>
+        <li><strong>1979 年不是「氣候史的起點」</strong>，而是衛星可靠觀測的起點。之前的海冰資料來自船舶紀錄、冰河地質、文獻等，較不均質。</li>
+      </ul>
+    </section>
+
+    <section id="tempo">
+      <h2>三、課堂節奏建議（100 分鐘版）</h2>
+      <table>
+        <thead>
+          <tr><th>時段</th><th>內容</th><th>教學重點</th><th>對應程式</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0–10 分</td><td>情境破冰</td><td>播放 NSIDC 網站的動態地圖，讓學生看今日的即時海冰狀態</td><td>—</td></tr>
+          <tr><td>10–20 分</td><td>複習前模組</td><td>連回模組一（櫻花）、模組二（葡萄）：「我們看過生物尺度與文化尺度的氣候信號，今天要看地球物理尺度的」</td><td>—</td></tr>
+          <tr><td>20–40 分</td><td><strong>動手時間 A</strong></td><td>學生<strong>親自執行</strong> <code>load_nsidc_monthly()</code>。觀察「下載 01 02 03...」進度。這個小儀式能讓學生感覺自己是「從衛星下載資料的人」</td><td>第 1 節</td></tr>
+          <tr><td>40–55 分</td><td>從直角到極坐標</td><td>先看 <code>fig4a</code>（直角版）：問「這張圖在告訴你什麼？」再看 <code>fig4b</code>（螺旋版）：問「同一份資料，換個坐標系，故事怎麼變了？」</td><td>第 3、5 節</td></tr>
+          <tr><td>55–75 分</td><td><strong>動手時間 B</strong></td><td>讓學生改變參數：改 <code>cmap_name</code> 為 <code>"plasma"</code>、<code>"magma"</code>、<code>"RdYlBu_r"</code>，看圖的感覺有什麼差別。「資料敘事的情感引擎」最佳教學時刻</td><td>第 5 節</td></tr>
+          <tr><td>75–90 分</td><td>量化證據時刻</td><td>解讀 <code>fig4c</code>（九月趨勢圖）與「線性外推無冰北極年份」。誠實說明：這個數字太樂觀了，IPCC AR6 的推估更早</td><td>第 6 節</td></tr>
+          <tr><td>90–100 分</td><td>收束與情意處理</td><td>讓學生寫下一句話：「我今天畫的這張螺旋圖代表什麼？」——情意評量的關鍵時刻</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="tech">
+      <h2>四、關鍵技術概念之淺白解釋</h2>
+
+      <h3>4.1 什麼是「極坐標」？</h3>
+      <ul>
+        <li><strong>直覺</strong>：想像一個圓形時鐘。時針指的「方向」=極坐標中的角度（theta）；時針的「長度」=極坐標中的半徑（r）。</li>
+        <li><strong>與直角坐標的差異</strong>：直角坐標是「平面格子」（左右 × 上下），極坐標是「從原點出發的角度 × 距離」。</li>
+        <li><strong>為什麼適合季節性資料</strong>：因為一年本身就是「循環」——一月接著十二月再回到一月。圓形（極坐標）比直線（直角）更忠實地呈現這個循環結構。</li>
+      </ul>
+
+      <h3>4.2 什麼是 <code>LineCollection</code>？為什麼不用 <code>plot()</code>？</h3>
+      <ul>
+        <li><strong>單一 <code>plot()</code></strong> 只能用一種顏色畫一條線。</li>
+        <li><strong><code>LineCollection</code></strong> 可以讓每一段線段有自己的顏色。</li>
+        <li>死亡螺旋需要「每段線依年份上色」，所以必須用 <code>LineCollection</code>。這是 matplotlib 較進階的用法，教師可以藉機介紹「工具的極限會推動寫更好的程式」。</li>
+      </ul>
+
+      <h3>4.3 <code>set_theta_zero_location("N")</code> 與 <code>set_theta_direction(-1)</code> 是什麼？</h3>
+      <ul>
+        <li><strong>預設</strong>：matplotlib polar 圖，0° 在右方（3 點鐘），逆時針方向為正。</li>
+        <li><strong><code>"N"</code></strong>：把 0° 移到上方（12 點鐘），符合我們對日曆的直覺——一月在上方。</li>
+        <li><strong><code>-1</code></strong>：改為順時針，也符合日曆走向（一月 → 二月 → 三月...）。</li>
+      </ul>
+
+      <h3>4.4 為什麼要用 <code>viridis</code> 色盤？</h3>
+      <ul>
+        <li><strong>色盲友善</strong>：viridis 在色盲模擬器中仍可清楚辨識變化。</li>
+        <li><strong>亮度遞增單調</strong>：深紫 → 亮黃是單向的感知梯度，適合表示「時間進展」。</li>
+        <li><strong>常見替代</strong>：magma、plasma、cividis 皆同家族。教學上可請學生試試 <code>"jet"</code>（傳統彩虹色），再解釋為什麼這個色盤現在被認為「誤導性」。</li>
+      </ul>
+    </section>
+
+    <section id="qa">
+      <h2>五、常見學生提問與建議回應</h2>
+      <div class="qa">
+        <div class="qa__item">
+          <div class="qa__q">老師，我跑程式時跳出紅字，是不是做錯了？</div>
+          <div class="qa__a">
+            這是本模組最常遇到的教學時刻。99% 的「紅字」來自兩個原因：
+            <ol>
+              <li>沒安裝中文字型（圖上中文變方框）→ 跑 <code>!apt-get install -y fonts-noto-cjk -q</code>，然後 Runtime → Restart</li>
+              <li>NSIDC 網路暫時中斷 → 等一分鐘再試</li>
+            </ol>
+            <strong>教師應該講的話</strong>：「紅字不是失敗，紅字是對話。真正做資料工作的人，每天都在看紅字——然後修正。你看到的每一個 Traceback，都是 Python 在幫你定位問題。」
+          </div>
+        </div>
+        <div class="qa__item">
+          <div class="qa__q">為什麼這張螺旋圖讓我感覺想哭？</div>
+          <div class="qa__a">這是非常好的情意反應，不要壓抑。你感受到的是 Cunsolo &amp; Ellis（2018）所稱的「生態哀愁」（ecological grief）——當一個超越個人經驗的集體喪失被壓縮到一張圖時，人類的同理心會被觸動。這種情緒是合理的、是可以分享的。Ojala（2012）的賦能式教育建議：從哀愁走向行動的第一步，是承認哀愁本身的合法性。</div>
+        </div>
+        <div class="qa__item">
+          <div class="qa__q">為什麼不是「已經無冰」了？新聞都在說北極很危險。</div>
+          <div class="qa__a">新聞討論的是「第一次九月無冰事件」何時出現，這是「一個月、一次」的極端事件，不等於「永久無冰」。在海冰的動力學中，「第一次出現」會比「長期平均 &lt; 1 M km²」早很多年。IPCC AR6 的中位數推估是「2050 年前會出現至少一次」。</div>
+        </div>
+        <div class="qa__item">
+          <div class="qa__q">我把 cmap 改成 "plasma" 之後，螺旋看起來更「燒焦」了。這樣會不會過度渲染？</div>
+          <div class="qa__a">這是 Van Audenhove（2021）所稱「批判資料素養」的核心問題之一。每一次我們做視覺化選擇，都是在做「如何說這個故事」的決定。忠實不等於冷淡——但過度戲劇化也會損害可信度。請思考：如果你是氣候學家要給政策官員看，你會用哪個色盤？如果是給小學生？如果是給否認者？</div>
+        </div>
+        <div class="qa__item">
+          <div class="qa__q">台灣有沒有類似的長期地球物理資料？</div>
+          <div class="qa__a">
+            台灣的幾個相關長期序列：
+            <ul>
+              <li>玉山高山站氣溫紀錄（自 1943 年）</li>
+              <li>台灣周邊海溫（中研院海洋研究所）</li>
+              <li>台灣周邊海平面高度（基隆、高雄潮位站超過 80 年）</li>
+              <li>高山積雪日數（玉山、合歡山，需自行從觀測報告彙整）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assess">
+      <h2>六、評量建議</h2>
+
+      <h3>6.1 形成性評量（課中）</h3>
+      <p>請每位學生在執行完程式後，<strong>拍下自己螢幕上的螺旋圖</strong>並交給教師。這個動作有強烈的儀式感：「這張圖，是我畫的。」</p>
+
+      <h3>6.2 總結性評量（課後）</h3>
+      <p>三擇一繳交 800–1,000 字短文：</p>
+      <ol>
+        <li><strong>技術反思題</strong>：描述一次你在執行本模組程式時遇到的錯誤，以及你如何解決的過程。不必是大錯——可能是「中文變方框」、「資料下載到一半中斷」、「色盤改錯名字」。重點是你從錯誤中學到的工作習慣。</li>
+        <li><strong>視覺化批判題</strong>：用至少三種不同的 <code>cmap_name</code> 重跑本模組程式，選出你認為「最誠實」的一個，並說明為什麼。接著選出你認為「最能打動非科學背景讀者」的一個，說明為什麼兩者可能不同。</li>
+        <li><strong>跨模組整合題</strong>：把模組一（櫻花剪刀）、模組二（葡萄斷層）、模組四（北極螺旋）三張圖並列比較。它們呈現的統計結構不同（漸進 / 斷層 / 螺旋退縮），但所說的故事相同。請寫一篇 10 歲小朋友看得懂的短文，用這三張圖解釋氣候變遷。</li>
+      </ol>
+    </section>
+
+    <section id="advanced">
+      <h2>七、進階挑戰（供有餘裕的學生）</h2>
+      <ol>
+        <li><strong>動畫版</strong>：修改程式碼，讓死亡螺旋一年一年「長出來」，做成 GIF 動畫。提示：使用 <code>matplotlib.animation.FuncAnimation</code>。</li>
+        <li><strong>南半球對比</strong>：把資料源改為 <code>south/monthly/data/S_{mm}_extent_v4.0.csv</code>，畫南極海冰的螺旋圖。它的故事與北極<strong>完全不同</strong>——南極在 2014 年以前甚至有「增加」的趨勢，2016 年後才急轉直下。這是氣候系統複雜性的極佳教材。</li>
+        <li><strong>疊加氣溫</strong>：把全球氣溫異常值（模組二已使用的 GISTEMP）疊加在螺旋的背景上，做成「氣溫 × 海冰」的雙變量極坐標圖。</li>
+      </ol>
+    </section>
+
+    <section id="further">
+      <h2>八、延伸閱讀</h2>
+      <ul>
+        <li>Hawkins, E. (2016). Spiralling global temperatures. <em>Climate Lab Book</em>.</li>
+        <li>Hawkins, E., with K. Pluck (2017, Feb 11). Animating global sea ice changes [guest contribution]. <em>Climate Lab Book</em>. https://www.climate-lab-book.ac.uk/2017/animating-global-sea-ice-changes/</li>
+        <li>Stroeve, J., &amp; Notz, D. (2018). Changing state of Arctic sea ice across all seasons. <em>Environmental Research Letters, 13</em>(10), 103001.</li>
+        <li>IPCC AR6 WG1 (2021). Chapter 9: Ocean, Cryosphere and Sea Level Change.</li>
+        <li>Notz, D., &amp; SIMIP Community (2020). Arctic sea ice in CMIP6. <em>Geophysical Research Letters, 47</em>(10), e2019GL086749.</li>
+      </ul>
+
+      <blockquote>
+        <strong>教學者自我提醒</strong>：這個模組的終極目的，不是教會學生寫極坐標程式，
+        而是讓他們第一次擁有「自己把氣候變遷畫出來」的身體經驗。
+        當這個經驗建立後，他們一生中再看到任何氣候圖，都會下意識想到：
+        「這是有人做出來的，那我也可以做。」這就是資料民主化的最小單位。
+      </blockquote>
+    </section>
+
+  </article>
+</section>
+
+<section class="code-section">
+  <div class="code-section__inner">
+    <div class="code-section__head">
+      <h2>配套程式碼</h2>
+      <span class="src">CC BY 4.0 · Python 3.10+ · matplotlib polar projection</span>
+    </div>
+
+    <div class="dl-row">
+      <a class="dl-card" href="assets/code/module4_death_spiral.py" download>
+        <div class="dl-label">本模組獨立檔案</div>
+        <div class="dl-name">module4_death_spiral.py</div>
+        <div class="dl-meta">下載 NSIDC 12 個月 CSV、極坐標 + LineCollection 漸層上色、九月線性外推。約 19 KB</div>
+        <div class="dl-cta">下載 .py 檔 ↓</div>
+      </a>
+      <a class="dl-card" href="assets/code/appendix_full_code.py" download>
+        <div class="dl-label">論文附錄二（整合版）</div>
+        <div class="dl-name">appendix_full_code.py</div>
+        <div class="dl-meta">含全部 4 個模組可執行程式；可只跑指定模組（python ... 4）。約 39 KB</div>
+        <div class="dl-cta">下載完整附錄 ↓</div>
+      </a>
+    </div>
+
+    <details class="code-preview">
+      <summary>
+        <span class="snippet-title">關鍵片段：極坐標死亡螺旋的核心繪圖邏輯</span>
+        <span class="snippet-meta">module4_death_spiral.py · 第 171–220 行</span>
+      </summary>
+<pre><code><span class="kw">def</span> plot_death_spiral(df: pd.DataFrame,
+                      savepath: str = <span class="str">"fig4b_death_spiral.png"</span>,
+                      cmap_name: str = <span class="str">"viridis"</span>) -> <span class="kw">None</span>:
+    <span class="str">"""
+    核心視覺化：
+      - 極坐標（polar）
+      - 1 月朝上；順時針（模擬日曆走法）
+      - 線段顏色依「所屬年份」漸變（viridis：深藍 → 亮黃）
+      - 徑向軸刻度表示海冰面積
+    """</span>
+    df = prepare_polar_coordinates(df).sort_values([<span class="str">"year"</span>, <span class="str">"mo"</span>])
+
+    <span class="com"># 色彩映射：1979（深藍）→ 最新年（亮黃）</span>
+    year_min, year_max = df[<span class="str">"year"</span>].min(), df[<span class="str">"year"</span>].max()
+    norm = Normalize(vmin=year_min, vmax=year_max)
+    cmap = mpl.colormaps[cmap_name]
+
+    <span class="com"># 建立 polar axes</span>
+    fig = plt.figure(figsize=(<span class="num">10</span>, <span class="num">10</span>))
+    ax = fig.add_subplot(<span class="num">111</span>, projection=<span class="str">"polar"</span>)
+    ax.set_theta_zero_location(<span class="str">"N"</span>)  <span class="com"># 0° 朝上（1 月）</span>
+    ax.set_theta_direction(-<span class="num">1</span>)        <span class="com"># 順時針</span>
+
+    <span class="com"># 每段線使用起點年份的色（LineCollection 才能讓每段不同色）</span>
+    segments = []
+    colors = []
+    arr = df[[<span class="str">"theta"</span>, <span class="str">"r"</span>, <span class="str">"year"</span>, <span class="str">"mo"</span>]].values
+    <span class="kw">for</span> i <span class="kw">in</span> range(len(arr) - <span class="num">1</span>):
+        t0, r0, y0, m0 = arr[i]
+        t1, r1, y1, m1 = arr[i + <span class="num">1</span>]
+        segments.append([(t0, r0), (t1, r1)])
+        colors.append(cmap(norm(y0 + (m0 - <span class="num">1</span>) / <span class="num">12</span>)))
+
+    lc = LineCollection(segments, colors=colors, linewidths=<span class="num">1.3</span>, alpha=<span class="num">0.85</span>)
+    ax.add_collection(lc)
+
+    r_min, r_max = df[<span class="str">"r"</span>].min() * <span class="num">0.9</span>, df[<span class="str">"r"</span>].max() * <span class="num">1.05</span>
+    ax.set_rmin(r_min); ax.set_rmax(r_max)
+    ax.set_rticks([<span class="num">4</span>, <span class="num">8</span>, <span class="num">12</span>, <span class="num">16</span>])
+</code></pre>
+    </details>
+  </div>
+</section>
+
+<nav class="module-foot">
+  <div class="module-foot__inner">
+    <a class="nav-card prev" href="module3.html">
+      <div class="dir"><span class="arr">←</span> 上一模組</div>
+      <div class="title">模組三｜台灣登革熱</div>
+    </a>
+    <a class="nav-card next" href="module5.html">
+      <div class="dir">下一模組 <span class="arr">→</span></div>
+      <div class="title">模組五｜台灣電力</div>
+    </a>
+  </div>
+</nav>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="quote">「這是有人做出來的，那我也可以做。」</div>
+    <div class="meta">
+      <strong>從櫻花早開到夏季缺電</strong>
+      氣候變遷通識教學設計<br>
+      模組四・北極海冰
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-module="3">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模組三｜台灣登革熱：非線性的統計失靈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="index.html">
+    <span class="mark">❀</span>
+    <span>從櫻花早開到夏季缺電</span>
+  </a>
+  <nav>
+    <a href="index.html#arc">情意弧線</a>
+    <a href="index.html#modules" class="active">五大模組</a>
+    <a href="index.html#philosophy">課程理念</a>
+  </nav>
+</header>
+
+<section class="module-hero">
+  <div class="module-hero__inner">
+    <div class="crumbs">
+      <a href="index.html">首頁</a><span>/</span><a href="index.html#modules">模組</a><span>/</span>模組三
+    </div>
+    <div class="module-hero__num"><span class="num">03</span> 非線性 · 統計失靈</div>
+    <h1>台灣登革熱<br>當線性假設崩潰</h1>
+    <p class="tagline">
+      當溫濕度突破閾值，蟲媒族群以非線性方式爆發——
+      OLS 直線會嚴重低估高溫區的傳播風險。
+      這是統計方法在氣候敏感型公衛資料上的邊界教學。
+    </p>
+    <div class="module-hero__facts">
+      <div class="fact"><div class="label">配套狀態</div><div class="value">概念示意圖已備 · 教師指引建置中</div></div>
+      <div class="fact"><div class="label">統計結構</div><div class="value">非線性 · GAM vs OLS</div></div>
+      <div class="fact"><div class="label">資料源</div><div class="value">疾管署登革熱資料庫（待整合）</div></div>
+      <div class="fact"><div class="label">情意定位</div><div class="value">文化憂鬱 → 物理衝擊的橋接</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="data-section">
+  <div class="data-section__inner">
+
+    <div class="data-section__head">
+      <h2>概念示意：GAM 看見的、OLS 看不見的</h2>
+      <span class="src">課程示意圖 · 對照疾管署 2007–2015 資料趨勢</span>
+    </div>
+
+    <div class="figure-block">
+      <img class="figure-block__image"
+           src="assets/figures/fig3_dengue_gam.png"
+           alt="登革熱傳播力與氣溫的非線性關係：GAM 曲線 vs OLS 直線">
+      <div class="figure-block__caption">
+        <div class="label">圖三｜非線性關係</div>
+        <div class="text">
+          左圖：GAM（紅色 S 曲線）正確刻劃登革熱在 25–32°C 高風險溫度帶的爆發特性；
+          OLS（藍色虛線）只能讀出溫和上升趨勢，會嚴重低估高溫區的真實風險。
+          右圖：台南夏季平均氣溫 vs 感染人數（2007–2015），點群分布支持非線性關係。
+        </div>
+      </div>
+    </div>
+
+    <div class="headline-stat">
+      <div class="headline-stat__value">25–32<span class="unit">°C</span></div>
+      <div class="headline-stat__text">
+        登革熱傳播力的<strong>高風險溫度帶</strong>。低於此區間時病媒蚊難以繁殖，
+        高於 35°C 後病媒壽命反而縮短——這是典型的「鐘形曲線」反應，
+        而 OLS 線性迴歸完全無法捕捉。
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">傳播力閾值</div>
+        <div class="stat-value">18<span class="unit">°C</span></div>
+        <div class="stat-note">低於此溫度，傳播力 ≈ 0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">爆發峰值</div>
+        <div class="stat-value">~32<span class="unit">°C</span></div>
+        <div class="stat-note">高風險帶上緣，傳播力最大</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">高溫衰減</div>
+        <div class="stat-value">&gt; 35<span class="unit">°C</span></div>
+        <div class="stat-note">病媒壽命縮短，傳播下降</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">統計教訓</div>
+        <div class="stat-value">非線性</div>
+        <div class="stat-note">用 OLS 會讀錯整個故事</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<main class="pending-page">
+  <span class="badge">完整教師指引建置中</span>
+  <div class="placeholder-card">
+    <p style="margin-top:0;"><strong>規劃中的學習成果</strong></p>
+    <ul>
+      <li>從南部登革熱年案例看「閾值反應」與漸進趨勢的差異</li>
+      <li>引入廣義加成模型（GAM）與分段迴歸的概念</li>
+      <li>討論統計侷限與風險溝通：當模型「不準」時，公衛決策該如何處理？</li>
+      <li>連結 Mochizuki &amp; Bryan（2015）的氣候—健康—行為三維框架</li>
+    </ul>
+
+    <p style="margin-top:24px;"><strong>預計授課排序</strong></p>
+    <p>銜接於模組二（歷史斷層）之後、模組四（死亡螺旋）之前。
+    課程整體弧線中位於「文化憂鬱 → 物理衝擊」之間的橋接點，
+    將公衛尺度的氣候反應引入學生的視野。</p>
+
+    <p style="margin-top:24px;"><strong>狀態</strong>：教師指引、配套程式與資料源評估皆尚待建置；
+    目前已備有上方概念示意圖。短學期（12–14 週）授課可暫略本模組，由現有四個模組組成完整教學弧線。</p>
+  </div>
+</main>
+
+<nav class="module-foot">
+  <div class="module-foot__inner">
+    <a class="nav-card prev" href="module2.html">
+      <div class="dir"><span class="arr">←</span> 上一模組</div>
+      <div class="title">模組二｜勃艮第葡萄</div>
+    </a>
+    <a class="nav-card next" href="module4.html">
+      <div class="dir">下一模組 <span class="arr">→</span></div>
+      <div class="title">模組四｜北極海冰</div>
+    </a>
+  </div>
+</nav>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="quote">「當問題本身變了，指標也必須跟著變。」</div>
+    <div class="meta">
+      <strong>從櫻花早開到夏季缺電</strong>
+      氣候變遷通識教學設計<br>
+      模組三・台灣登革熱
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

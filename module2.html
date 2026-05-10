@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-module="2">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模組二｜勃艮第葡萄：歷史斷層</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="index.html">
+    <span class="mark">❀</span>
+    <span>從櫻花早開到夏季缺電</span>
+  </a>
+  <nav>
+    <a href="index.html#arc">情意弧線</a>
+    <a href="index.html#modules" class="active">五大模組</a>
+    <a href="index.html#philosophy">課程理念</a>
+  </nav>
+</header>
+
+<section class="module-hero">
+  <div class="module-hero__inner">
+    <div class="crumbs">
+      <a href="index.html">首頁</a><span>/</span><a href="index.html#modules">模組</a><span>/</span>模組二
+    </div>
+    <div class="module-hero__num"><span class="num">02</span> 歷史斷層 · The Cliff</div>
+    <h1>勃艮第葡萄<br>1988 那一年的崖邊</h1>
+    <p class="tagline">
+      若模組一讓學生感受「連續的緩慢錯亂」，
+      模組二則讓學生面對「某一年之後一切都不一樣了」的結構性斷裂。
+      兩者並列，方能建立對氣候信號多樣形式的辨識能力。
+    </p>
+    <div class="module-hero__facts">
+      <div class="fact"><div class="label">課程時長</div><div class="value">90–100 分鐘 / 兩節課</div></div>
+      <div class="fact"><div class="label">統計結構</div><div class="value">結構斷層 · t 檢定 · CUSUM</div></div>
+      <div class="fact"><div class="label">資料源</div><div class="value">Chuine et al. (2004) · NOAA 古氣候庫</div></div>
+      <div class="fact"><div class="label">配套程式</div><div class="value">module2_breakpoint.py</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="data-section">
+  <div class="data-section__inner">
+
+    <div class="data-section__head">
+      <h2>真實資料：CUSUM 自動找到的 1989 斷點</h2>
+      <span class="src">Chuine et al. (2004) · NOAA 古氣候 · 即時下載計算</span>
+    </div>
+
+    <div class="figure-block">
+      <img class="figure-block__image"
+           src="assets/figures/fig2_burgundy_breakpoint.png"
+           alt="勃艮第葡萄採收日 1370–2003 與 1988 年前後的結構性斷層">
+      <div class="figure-block__caption">
+        <div class="label">圖二｜歷史斷層</div>
+        <div class="text">
+          左圖：藍點為 1988 年前的採收日，紅點為 1988 年後；兩條虛線為各時期平均值，可見後段平均明顯提早。
+          右圖：前後兩期分布的直方圖比較，紅色（後期）整體左移，分布更窄。
+        </div>
+      </div>
+    </div>
+
+    <div class="headline-stat">
+      <div class="headline-stat__value">1989<span class="unit">CUSUM</span></div>
+      <div class="headline-stat__text">
+        不預設假設、僅讓資料自己決定切點，<strong>CUSUM 自動掃描找到的最佳斷點是 1989 年</strong>——
+        與 Labbé 等人先驗主張的 1988 僅相差 1 年。資料自己在說話。
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">資料範圍</div>
+        <div class="stat-value">1370–2002</div>
+        <div class="stat-note">628 個年度採收日紀錄</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">前後平均差</div>
+        <div class="stat-value">7.4<span class="unit">天</span></div>
+        <div class="stat-note">前期 DOY 271.0 → 後期 263.5</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cohen's d</div>
+        <div class="stat-value">0.80</div>
+        <div class="stat-note">大效應量（≥ 0.8 為「大」）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">t 檢定</div>
+        <div class="stat-value">7.91</div>
+        <div class="stat-note">p &lt; 0.001（高度統計顯著）</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="mcontent">
+
+  <aside class="toc">
+    <span class="toc__label">本頁章節</span>
+    <a href="#position">一、方法學定位</a>
+    <a href="#prep">二、課堂前置準備</a>
+    <a href="#tempo">三、課堂節奏</a>
+    <a href="#stats">四、關鍵統計概念</a>
+    <a href="#year1540">五、1540 年的故事</a>
+    <a href="#qa">六、常見學生提問</a>
+    <a href="#assess">七、評量建議</a>
+    <a href="#further">八、延伸閱讀</a>
+  </aside>
+
+  <article class="prose">
+
+    <section id="position">
+      <h2>一、本模組的方法學定位</h2>
+      <table>
+        <thead>
+          <tr><th>面向</th><th>模組一（京都櫻花）</th><th>模組二（勃艮第葡萄）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>統計結構</strong></td><td>漸進式趨勢（gradient）</td><td>結構性斷層（breakpoint）</td></tr>
+          <tr><td><strong>核心方法</strong></td><td>OLS 迴歸、相關係數</td><td>t 檢定、CUSUM 掃描</td></tr>
+          <tr><td><strong>視覺隱喻</strong></td><td>剪刀效應（scissors）</td><td>歷史斷層（the cliff）</td></tr>
+          <tr><td><strong>時間跨度</strong></td><td>1,200 年</td><td>634 年</td></tr>
+          <tr><td><strong>文化符碼</strong></td><td>和歌、花見、季語</td><td>風土、釀酒學、飲食遺產</td></tr>
+        </tbody>
+      </table>
+      <p>兩個模組在設計上刻意互補：若模組一讓學生感受「連續的緩慢錯亂」，模組二則讓學生面對「某一年之後一切都不一樣了」的結構性斷裂。兩者並列，方能建立對氣候信號多樣形式的辨識能力。</p>
+    </section>
+
+    <section id="prep">
+      <h2>二、課堂前置準備</h2>
+
+      <h3>2.1 環境</h3>
+      <p>與模組一相同。Colab 首次執行：</p>
+      <pre><code>!apt-get install -y fonts-noto-cjk -q</code></pre>
+
+      <h3>2.2 資料來源說明</h3>
+      <ul>
+        <li><strong>主要資料</strong>：Chuine et al. (2004) 刊於 <em>Nature</em> 的勃艮第葡萄採收日重建，範圍 1370–2003。NOAA 古氣候資料庫永久歸檔。</li>
+        <li><strong>延伸參照</strong>：Labbé et al. (2019) 刊於 <em>Climate of the Past</em> 之 Beaune 1354–2018 同質化序列。此資料主要在 Euro-Climhist（unibe.ch）平台提供互動查詢，不便於直接程式取用，因此本模組以 Chuine 2004 為計算底本，並在教學解說中引用 Labbé 2019 的關鍵統計。</li>
+      </ul>
+
+      <h3>2.3 背景閱讀（課前建議發給學生）</h3>
+      <ul>
+        <li>EGU 新聞稿：〈Burgundy wine grapes tell climate story〉（2019/08/29）</li>
+        <li>Thomas Labbé 在《The Dantean Anomaly》部落格的通俗說明（2019/09/11）</li>
+        <li>國家地理中文版有中譯介紹此研究</li>
+      </ul>
+    </section>
+
+    <section id="tempo">
+      <h2>三、課堂節奏建議（90 分鐘版）</h2>
+      <table>
+        <thead>
+          <tr><th>時段</th><th>內容</th><th>教學重點</th><th>對應程式</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0–10 分</td><td>場景設定</td><td>簡述勃艮第葡萄園的 UNESCO 世界遺產地位；一段關於「風土」的葡萄酒評論朗讀</td><td>—</td></tr>
+          <tr><td>10–20 分</td><td>連結模組一</td><td>回顧剪刀效應；提問：「會不會有另一種氣候信號，不是漸進而是一夜之間的？」</td><td>—</td></tr>
+          <tr><td>20–35 分</td><td>檔案即資料</td><td>播放 Labbé 教授訪談片段，讓學生看見 15 世紀葡萄工人薪資帳本的照片。強調「資料來自檔案，檔案來自人」</td><td>第 1 節</td></tr>
+          <tr><td>35–55 分</td><td>執行程式、觀察結果</td><td>由教師示範 <code>main()</code>，特別注意 Cohen's d 與 CUSUM 的自動結果</td><td>第 3、4 節</td></tr>
+          <tr><td>55–70 分</td><td>解讀三張圖</td><td>全景斷層圖（圖 2a）→ 分布比較（圖 2b）→ 雙軸時序（圖 2c）。三張圖三種說故事方式</td><td>第 7、8、9 節</td></tr>
+          <tr><td>70–85 分</td><td>分組討論</td><td>選一題（見程式第 11 節）深入討論，特別推薦討論題三（1540 年資料錯誤）</td><td>第 11 節</td></tr>
+          <tr><td>85–90 分</td><td>收尾</td><td>連結下一模組（預告）：「如果葡萄與櫻花都在說話，那麼我們自己的身體呢？」</td><td>→ 模組三</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="stats">
+      <h2>四、關鍵統計概念之淺白解釋</h2>
+
+      <h3>4.1 什麼是「結構突變」（structural break）？</h3>
+      <ul>
+        <li><strong>直覺比喻</strong>：想像你在爬一個平緩的斜坡，突然走到一個懸崖上，下面是另一個新的平台。這個「崖邊」就是結構突變點。</li>
+        <li><strong>與「趨勢」的差別</strong>：趨勢是整路都在上坡（或下坡）；結構突變是某一天「規則」變了。</li>
+        <li><strong>教學案例</strong>：新冠疫情前後的航空客運量、金融危機前後的房價、1987 年台灣解嚴前後的言論自由度——都是結構突變而非漸進趨勢。</li>
+      </ul>
+
+      <h3>4.2 什麼是 Cohen's d？</h3>
+      <ul>
+        <li><strong>定義</strong>：兩組均值差距，除以「共同標準差」，得到「幾個標準差」的差距。</li>
+        <li><strong>經驗指標</strong>：
+          <ul>
+            <li>d &lt; 0.2：微小</li>
+            <li>0.2 ≤ d &lt; 0.5：小</li>
+            <li>0.5 ≤ d &lt; 0.8：中</li>
+            <li>d ≥ 0.8：大</li>
+          </ul>
+        </li>
+        <li><strong>為什麼重要</strong>：p 值只告訴你「有沒有差距」，Cohen's d 告訴你「差距有多大」。本模組通常會得到 d &gt; 0.8 的大效應量，這比單看 p &lt; .001 更有說服力。</li>
+      </ul>
+
+      <h3>4.3 什麼是 CUSUM 掃描？</h3>
+      <ul>
+        <li><strong>直覺</strong>：讓程式「不預設任何假設」，逐年測試「如果在這一年切開，前後兩段會不會特別均勻？」最後選出切得最均勻的那一年。</li>
+        <li><strong>教學重點</strong>：如果 CUSUM 找到的斷點與 Labbé 論文宣稱的 1988 相近，代表「資料自己在說話」；反之則需要追問為什麼。</li>
+        <li><strong>統計倫理</strong>：先驗假設（t 檢定）與事後搜尋（CUSUM）之間的界線，正是當代統計學關於「p-hacking」爭議的核心。</li>
+      </ul>
+    </section>
+
+    <section id="year1540">
+      <h2>五、教學關鍵時刻：1540 年的故事</h2>
+      <blockquote>
+        這個故事非常適合作為整堂課的高潮，<strong>強烈建議教師預留 10 分鐘深入講述</strong>。
+      </blockquote>
+
+      <p>1540 年，歐洲經歷了一場「千年大旱（Drought of 1540）」。根據 Wetter &amp; Pfister (2013) 在 <em>Climatic Change</em> 期刊的研究，該年的春夏氣溫可能比任何 20 世紀的極端熱年還高。這應當在葡萄採收日上留下戲劇性的痕跡。</p>
+
+      <p>然而：</p>
+      <ul>
+        <li><strong>Chuine et al. (2004)</strong> 的 <em>Nature</em> 論文記載 1540 年的採收日為 10 月 4 日（DOY 278）——完全不像極端熱年</li>
+        <li><strong>Labbé &amp; Gaveau (2011)</strong> 回到第戎市議會原始檔案重查，發現真正的採收日為 <strong>9 月 3 日（DOY 247）</strong>——差距整整 31 天</li>
+      </ul>
+
+      <p>為什麼會有這麼大的錯誤？因為 Chuine 等人使用的是 19 世紀 Angot（1885）的二手編纂資料，而 Angot 當年可能抄錯了字。這個錯誤在 <em>Nature</em> 發表後流傳了 15 年，才被願意回到原始檔案的歷史學家糾正。</p>
+
+      <h3>教學啟發</h3>
+      <ul>
+        <li>「公開資料」不等於「正確資料」</li>
+        <li>「同儕審查過的論文」不等於「沒有錯誤的論文」</li>
+        <li>科學資料的修正需要跨領域合作：氣候學家需要歷史學家，歷史學家需要統計學家</li>
+        <li>這正是 Van Audenhove（2021）所稱「批判資料素養」的核心——資料永遠需要被質疑</li>
+      </ul>
+    </section>
+
+    <section id="qa">
+      <h2>六、常見學生提問與建議回應</h2>
+      <div class="qa">
+        <div class="qa__item">
+          <div class="qa__q">為什麼斷點是 1988 年？全球暖化不是早就開始了嗎？</div>
+          <div class="qa__a">全球暖化的「信號」在 20 世紀上半葉已開始，但從「全球年均溫異常值」來看，<strong>持續高於 1951–1980 基期的連續記錄</strong>大約從 1977 年開始，而「顯著偏離任何歷史先例」的階段確實可定位到 1980 年代末。不同氣候變數的斷點時間不同：北極海冰下降的斷點約在 1979–1985；歐洲春夏溫度在 1987–1988；北大西洋海洋熱含量約在 1990 年代初。<strong>1988 是一個「多訊號匯聚」的年份</strong>。</div>
+        </div>
+        <div class="qa__item">
+          <div class="qa__q">葡萄酒真的會因此變難喝嗎？</div>
+          <div class="qa__a">釀酒學家的看法：短期看，勃艮第葡萄在 1990s–2010s 確實釀出了許多「偉大年份」；但長期看，過熱的夏季會導致（1）葡萄糖分過高 → 酒精度過高（&gt;15%）、（2）酸度不足 → 酒體缺乏骨架、（3）成熟曲線錯亂 → 糖分成熟時酚類未成熟。業界對策：種植更高海拔（爬山坡）、改種耐熱品種（但這違反 AOC 法規）、或移往英國（英國已出現氣泡酒產業）。</div>
+        </div>
+        <div class="qa__item">
+          <div class="qa__q">為什麼只用葡萄一種作物？用小麥、稻米會不會更代表性？</div>
+          <div class="qa__a">葡萄的優勢是（1）採收日受官方規範，留下完整文書紀錄；（2）對春夏氣溫極度敏感；（3）單一品種（黑皮諾）種植年代久、變化小。小麥與稻米的採收決策受品種、灌溉、肥料多重影響，難以單純歸因於氣候。</div>
+        </div>
+        <div class="qa__item">
+          <div class="qa__q">台灣有沒有類似的資料？</div>
+          <div class="qa__a">台灣尚無單一作物長達六百年的連續採收日紀錄。但相似的長期物候資料包括：台灣銀合歡花期（林務局監測）、玉山森林界線變化（玉山國家公園）、台灣山櫻花期（氣象署）。建議學生進一步探索氣象署「農業氣象觀測網」。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assess">
+      <h2>七、評量建議</h2>
+
+      <h3>7.1 形成性評量（課中）</h3>
+      <p>請學生在圖 2a 上標註：（a）兩個「前段平均以下」的極端早採年份；（b）一段長達 50 年以上的「低溫時期」（採收日普遍偏晚）。並對照歷史事件（小冰期、火山爆發等）解釋。</p>
+
+      <h3>7.2 總結性評量（課後）</h3>
+      <p>選一題繳交 800–1,000 字短文：</p>
+      <ol>
+        <li><strong>統計素養題</strong>：在 <code>breakpoint_ttest()</code> 函式中，將 <code>break_year</code> 參數分別設為 1900、1950、1988，比較三者的 t 值、p 值、Cohen's d。若你是審稿人，為什麼會認為 1988 是最合理的斷點？（提示：Cohen's d 的大小是關鍵。）</li>
+        <li><strong>資料批判題</strong>：查閱 Labbé &amp; Gaveau (2011) 與 Wetter &amp; Pfister (2013) 兩篇論文關於 1540 年的討論，撰寫一段敘述說明「資料錯誤如何影響科學結論」。</li>
+        <li><strong>跨模組整合題</strong>：結合模組一與模組二的結果，製作一份簡報式的投影片（3 張）向非科學背景的朋友解釋：「為什麼氣候變遷不是『最近才開始』，而是『最近才加速』？」</li>
+      </ol>
+    </section>
+
+    <section id="further">
+      <h2>八、延伸閱讀</h2>
+      <ul>
+        <li>Chuine, I., Yiou, P., Viovy, N., Seguin, B., Daux, V., &amp; Le Roy Ladurie, E. (2004). Grape ripening as a past climate indicator. <em>Nature, 432</em>, 289–290.</li>
+        <li>Labbé, T., Pfister, C., Brönnimann, S., Rousseau, D., Franke, J., &amp; Bois, B. (2019). The longest homogeneous series of grape harvest dates, Beaune 1354–2018. <em>Climate of the Past, 15</em>, 1485–1501.</li>
+        <li>Labbé, T., &amp; Gaveau, F. (2011). Les dates de bans de vendange à Dijon : établissement critique et révision archivistique d'une série ancienne. <em>Revue Historique, 657</em>, 19–51.</li>
+        <li>Wetter, O., &amp; Pfister, C. (2013). An underestimated record breaking event: Why summer 1540 was likely warmer than 2003. <em>Climate of the Past, 9</em>, 41–56.</li>
+        <li>Van Audenhove, L., Van den Broeck, W., &amp; Mariën, I. (2020). Data literacy and education: Introduction and the challenges for our field. <em>Journal of Media Literacy Education, 12</em>(3), 1–5.</li>
+      </ul>
+
+      <blockquote>
+        <strong>教學者自我提醒</strong>：模組二的核心是讓學生學會「辨識斷層」——在資料中、在文化中、在歷史中、在未來的自己身上。
+        氣候變遷作為一個超物件，它不會一直是漸進的，有時它會以一次地質斷層的方式突然顯現。
+        而當那一刻來臨，我們需要能在圖上認出它。
+      </blockquote>
+    </section>
+
+  </article>
+</section>
+
+<section class="code-section">
+  <div class="code-section__inner">
+    <div class="code-section__head">
+      <h2>配套程式碼</h2>
+      <span class="src">CC BY 4.0 · Python 3.10+</span>
+    </div>
+
+    <div class="dl-row">
+      <a class="dl-card" href="assets/code/module2_breakpoint.py" download>
+        <div class="dl-label">本模組獨立檔案</div>
+        <div class="dl-name">module2_breakpoint.py</div>
+        <div class="dl-meta">下載 NOAA 古氣候資料、t 檢定 + CUSUM 自動斷點掃描、繪製三張斷層圖。約 23 KB</div>
+        <div class="dl-cta">下載 .py 檔 ↓</div>
+      </a>
+      <a class="dl-card" href="assets/code/appendix_full_code.py" download>
+        <div class="dl-label">論文附錄二（整合版）</div>
+        <div class="dl-name">appendix_full_code.py</div>
+        <div class="dl-meta">含全部 4 個模組可執行程式；可只跑指定模組（python ... 2）。約 39 KB</div>
+        <div class="dl-cta">下載完整附錄 ↓</div>
+      </a>
+    </div>
+
+    <details class="code-preview">
+      <summary>
+        <span class="snippet-title">關鍵片段：CUSUM 斷點自動掃描（讓資料自己說話）</span>
+        <span class="snippet-meta">module2_breakpoint.py · 第 187–226 行</span>
+      </summary>
+<pre><code><span class="kw">def</span> cusum_scan(df: pd.DataFrame,
+               value_col: str = <span class="str">"HarvestDOY"</span>,
+               min_segment: int = <span class="num">30</span>) -> dict:
+    <span class="str">"""
+    CUSUM（cumulative sum）法：不預設斷點位置，
+    以暴力搜索找到使前後段變異數總和最小的斷點年份。
+
+    教學意義：這是「資料自己說話」的作法——若我們不先告訴程式 1988 年
+    重要，演算法是否仍會自動找到 1988 附近？
+    """</span>
+    years = df[<span class="str">"AD"</span>].values
+    y = df[value_col].values
+    n = len(y)
+
+    best_score = np.inf
+    best_idx = <span class="kw">None</span>
+
+    <span class="kw">for</span> i <span class="kw">in</span> range(min_segment, n - min_segment):
+        before, after = y[:i], y[i:]
+        <span class="com"># 計算前後段合併的組內變異（越小代表切得越好）</span>
+        score = (before.var(ddof=<span class="num">1</span>) * (len(before) - <span class="num">1</span>)
+                 + after.var(ddof=<span class="num">1</span>) * (len(after) - <span class="num">1</span>))
+        <span class="kw">if</span> score &lt; best_score:
+            best_score = score
+            best_idx = i
+
+    best_year = int(years[best_idx])
+    mean_before = y[:best_idx].mean()
+    mean_after = y[best_idx:].mean()
+
+    print(<span class="str">f"最佳斷點年份：{best_year}"</span>)
+    print(<span class="str">f"斷點前平均 = {mean_before:.2f} DOY"</span>)
+    print(<span class="str">f"斷點後平均 = {mean_after:.2f} DOY"</span>)
+    print(<span class="str">f"平均提前 = {mean_before - mean_after:.2f} 天"</span>)
+
+    <span class="kw">return</span> {<span class="str">"best_year"</span>: best_year,
+            <span class="str">"mean_before"</span>: mean_before,
+            <span class="str">"mean_after"</span>: mean_after,
+            <span class="str">"shift_days"</span>: mean_before - mean_after}
+</code></pre>
+    </details>
+  </div>
+</section>
+
+<nav class="module-foot">
+  <div class="module-foot__inner">
+    <a class="nav-card prev" href="module1.html">
+      <div class="dir"><span class="arr">←</span> 上一模組</div>
+      <div class="title">模組一｜京都櫻花</div>
+    </a>
+    <a class="nav-card next" href="module3.html">
+      <div class="dir">下一模組 <span class="arr">→</span></div>
+      <div class="title">模組三｜台灣登革熱</div>
+    </a>
+  </div>
+</nav>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="quote">「公開資料不等於正確資料；同儕審查過的論文不等於沒有錯誤的論文。」</div>
+    <div class="meta">
+      <strong>從櫻花早開到夏季缺電</strong>
+      氣候變遷通識教學設計<br>
+      模組二・勃艮第葡萄
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

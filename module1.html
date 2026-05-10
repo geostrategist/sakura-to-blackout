@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-module="1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模組一｜京都櫻花：剪刀效應</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="index.html">
+    <span class="mark">❀</span>
+    <span>從櫻花早開到夏季缺電</span>
+  </a>
+  <nav>
+    <a href="index.html#arc">情意弧線</a>
+    <a href="index.html#modules" class="active">五大模組</a>
+    <a href="index.html#philosophy">課程理念</a>
+  </nav>
+</header>
+
+<section class="module-hero">
+  <div class="module-hero__inner">
+    <div class="crumbs">
+      <a href="index.html">首頁</a><span>/</span><a href="index.html#modules">模組</a><span>/</span>模組一
+    </div>
+    <div class="module-hero__num"><span class="num">01</span> 剪刀效應 · Scissors Effect</div>
+    <h1>京都櫻花<br>千年史料的剪刀效應</h1>
+    <p class="tagline">
+      青野靖之教授自學古日文、解讀《御堂關白記》《日本紀略》，
+      親手建構了一份跨越十二個世紀的物候紀錄。
+      他辭世於 2025，這份資料正由日本另一位研究者接手延續。
+    </p>
+    <div class="module-hero__facts">
+      <div class="fact"><div class="label">課程時長</div><div class="value">90–100 分鐘 / 兩節課</div></div>
+      <div class="fact"><div class="label">統計結構</div><div class="value">漸進趨勢 · OLS 迴歸</div></div>
+      <div class="fact"><div class="label">資料源</div><div class="value">OWID + GitHub 鏡像 · NASA GISTEMP v4</div></div>
+      <div class="fact"><div class="label">配套程式</div><div class="value">kyoto_sakura_climate.py</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="data-section">
+  <div class="data-section__inner">
+
+    <div class="data-section__head">
+      <h2>真實資料：跨越 1,200 年的剪刀效應</h2>
+      <span class="src">Aono &amp; Kazui (2008) · NASA GISTEMP v4 · 即時下載計算</span>
+    </div>
+
+    <div class="figure-block">
+      <img class="figure-block__image"
+           src="assets/figures/fig1_scissors_effect.png"
+           alt="京都千年花期提早 × 全球均溫攀升的剪刀效應圖">
+      <div class="figure-block__caption">
+        <div class="label">圖一｜剪刀效應</div>
+        <div class="text">
+          紅點：京都花期年積日（DOY，以 3 月 1 日起算）；藍線：1880 年起 NASA GISTEMP 全球年均溫異常值（基期 1951–1980）。
+          紅色十年滾動平均自 1880 年代起持續下移——「剪刀」由此張開。
+        </div>
+      </div>
+    </div>
+
+    <div class="headline-stat">
+      <div class="headline-stat__value">−9.5<span class="unit">天 / °C</span></div>
+      <div class="headline-stat__text">
+        每當全球均溫異常值上升 1°C，京都櫻花滿開日<strong>提早約 9.5 天</strong>。
+        在 132 個 1880 後的重疊年份中，氣溫異常值可解釋花期變異的 32.3%（R² = 0.323）。
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">資料範圍</div>
+        <div class="stat-value">812–2015</div>
+        <div class="stat-note">1,200 年；827 筆有效紀錄</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">迴歸係數 β</div>
+        <div class="stat-value">−9.53<span class="unit">天/°C</span></div>
+        <div class="stat-note">花期 ↘ × 氣溫 ↗ 之斜率</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pearson r</div>
+        <div class="stat-value">−0.57</div>
+        <div class="stat-note">線性相關；Spearman ρ = −0.56，差距小代表線性假設合理</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">花期前後對比</div>
+        <div class="stat-value">8.7<span class="unit">天</span></div>
+        <div class="stat-note">1880 前平均 DOY 105.2 → 近 30 年 96.5</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="mcontent">
+
+  <aside class="toc">
+    <span class="toc__label">本頁章節</span>
+    <a href="#prep">一、課堂前置準備</a>
+    <a href="#tempo">二、課堂節奏建議</a>
+    <a href="#stats">三、關鍵統計概念</a>
+    <a href="#qa">四、常見學生提問</a>
+    <a href="#assess">五、評量建議</a>
+    <a href="#further">六、延伸閱讀</a>
+  </aside>
+
+  <article class="prose">
+
+    <section id="prep">
+      <h2>一、課堂前置準備</h2>
+
+      <h3>1.1 環境</h3>
+      <ul>
+        <li><strong>建議平台</strong>：Google Colab（免安裝，瀏覽器即可）</li>
+        <li><strong>備援平台</strong>：本地 Anaconda / JupyterLab</li>
+      </ul>
+
+      <h3>1.2 Colab 首次執行指令</h3>
+      <pre><code>!apt-get install -y fonts-noto-cjk -q</code></pre>
+      <p>執行後<strong>需重啟執行階段一次</strong>（Runtime → Restart），中文字型方能生效。</p>
+
+      <h3>1.3 資料來源說明（重要背景）</h3>
+      <p>
+        本程式原先設計採用 Aono 教授（大阪公立大學）自官方網站釋出的 <code>KyotoFullFlower7.xls</code>。
+        然而，<strong>青野靖之教授於 2025 年 8 月辭世</strong>，其大學網頁於 2026 年 1 月起失效。
+      </p>
+      <p>現程式改用兩個穩定鏡像依序嘗試：</p>
+      <ol>
+        <li><strong>Our World in Data</strong> 官方 CSV（涵蓋最新年份）</li>
+        <li><strong>GitHub 鏡像</strong> <code>Ryo-N7/sakura_bloom</code>（歷史穩定版本，止於 2015 年）</li>
+      </ol>
+
+      <blockquote>
+        <strong>教學建議</strong>：在講授本模組前，不妨先以 1–2 分鐘向學生說明 Aono 教授的故事——
+        他自學古日文以解讀《日本紀略》《御堂關白記》等平安朝文獻，親手建構了這份跨越十二個世紀的物候紀錄；
+        他辭世後，日本的一位研究者已接手延續此一記錄工作（見 Baraniuk, 2026, <em>The Guardian</em>）。
+        這段「資料的人類學」能深化學生對「資料並非自然存在、而是有人願意花一生去維護」的體認，
+        這正呼應 Van Audenhove（2021）所稱之「批判資料素養」——資料永遠有其生產條件與權力脈絡。
+      </blockquote>
+    </section>
+
+    <section id="tempo">
+      <h2>二、課堂節奏建議（90 分鐘版）</h2>
+      <table>
+        <thead>
+          <tr><th>時段</th><th>內容</th><th>教學重點</th><th>對應程式</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0–10 分</td><td>情境導入</td><td>播放京都花見影像、《古今和歌集》櫻花歌誦讀，建立文化共鳴</td><td>—</td></tr>
+          <tr><td>10–25 分</td><td>資料是什麼？</td><td>讓學生先看 Aono 的史料來源（貴族日記、寺社紀錄）。強調「資料不是天上掉下來的」</td><td>第 1、2 節</td></tr>
+          <tr><td>25–40 分</td><td>跑一次程式</td><td>由教師示範執行 <code>main()</code>，讓學生觀察終端機輸出的數字</td><td>第 10 節</td></tr>
+          <tr><td>40–55 分</td><td>解讀剪刀效應圖</td><td>引導學生指出：紅線在哪裡開始「脫離」紅色零軸？粉線在哪個世紀開始「崩落」？</td><td>第 7 節輸出圖</td></tr>
+          <tr><td>55–70 分</td><td>統計語言翻譯</td><td>把「β = −6.5 天/°C」「R² = 0.61」翻譯成日常語言。避免把 R² 說成「模型準確度」</td><td>第 4、5 節</td></tr>
+          <tr><td>70–85 分</td><td>分組討論</td><td>小組選一題（見程式第 11 節的五題），10 分鐘討論 + 各組 2 分鐘分享</td><td>第 11 節</td></tr>
+          <tr><td>85–90 分</td><td>收尾</td><td>連結下一模組：「如果千年的花期會錯亂，六百年的葡萄採收日又如何？」</td><td>→ 模組二</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="stats">
+      <h2>三、關鍵統計概念之淺白解釋</h2>
+
+      <h3>3.1 什麼是「年積日」（DOY）？</h3>
+      <ul>
+        <li>1 月 1 日 = 1，12 月 31 日 = 365（平年）。</li>
+        <li>為什麼要用 DOY 而不是「4 月 3 日」這種日期？因為跨越千年的曆法改動過多次（日本明治五年曾從舊曆切換到格里曆）。DOY 讓所有年份站在同一個數線上。</li>
+      </ul>
+
+      <h3>3.2 什麼是「氣溫異常值」（anomaly）？</h3>
+      <ul>
+        <li><strong>定義</strong>：某年的氣溫減去 1951–1980 年的平均值。</li>
+        <li><strong>為什麼不用絕對溫度</strong>：不同測站、不同高度、不同遮蔽條件的絕對溫度差異很大；但<strong>偏離基期的幅度</strong>在全球各地相對一致，因此適合做全球平均。</li>
+        <li><strong>教學警語</strong>：若學生問「那 2024 年的 +1.1°C 是哪個地方的 +1.1°C？」——這是<strong>全球的平均</strong>，不代表台北、東京、倫敦都各升 1.1°C。事實上，北極升溫是全球平均的 3–4 倍。</li>
+      </ul>
+
+      <h3>3.3 什麼是 R² = 0.61？</h3>
+      <ul>
+        <li><strong>正確說法</strong>：「氣溫異常值可解釋櫻花滿開日 61% 的年際變異。」</li>
+        <li><strong>錯誤說法</strong>：「這個模型的準確度是 61%。」（R² 不是準確度。）</li>
+        <li><strong>教學隱喻</strong>：想像一張有 100 粒散點的圖，61 粒排成一直線，剩下 39 粒散在旁邊——那 39 粒是「別的原因」，可能是 El Niño、局部天氣、或個別櫻花樹的品系差異。</li>
+      </ul>
+
+      <h3>3.4 Pearson vs. Spearman</h3>
+      <ul>
+        <li><strong>Pearson</strong>：測「線性相關」。</li>
+        <li><strong>Spearman</strong>：測「單調關係」（不必是直線，只要一路上升或下降）。</li>
+        <li><strong>教學提示</strong>：若 |Spearman| &gt; |Pearson|，代表關係可能不是直線。在氣候資料上，若兩者差距很小，代表線性假設還算合理，用 OLS 迴歸不會太離譜。</li>
+      </ul>
+    </section>
+
+    <section id="qa">
+      <h2>四、常見學生提問與建議回應</h2>
+      <div class="qa">
+        <div class="qa__item">
+          <div class="qa__q">老師，這代表以後京都會沒有櫻花嗎？</div>
+          <div class="qa__a">不會。櫻花樹本身不會消失，但它的「花期時間點」會持續往前推。極端情境下（持續升溫 4°C 以上），有些地區可能因冬季低溫不足（chilling hours 不夠）而<strong>不開花</strong>，這在美國喬治亞州的桃花產業已經發生。</div>
+        </div>
+        <div class="qa__item">
+          <div class="qa__q">為什麼用 NASA 的資料，不用中央氣象署？</div>
+          <div class="qa__a">京都櫻花是「在地現象」，氣溫卻需要「全球信號」。如果用日本局部氣溫，會受到日本都市熱島效應污染，反而高估相關性。全球平均可濾掉在地雜訊，抓住的是「全球升溫驅動的在地反應」。</div>
+        </div>
+        <div class="qa__item">
+          <div class="qa__q">Aono 怎麼知道平安時代的花期？他又沒在那裡。</div>
+          <div class="qa__a">非常好的問題——這就是資料批判的精髓。Aono 用的是<strong>歷史文獻</strong>：貴族日記（如《御堂關白記》）、寺社紀錄、和歌集中的花見詩句。每筆紀錄都有「可信度標籤」（DataType 欄位），教師可示範篩選高可信度子集重跑迴歸，結果仍然顯著——這就是「穩健性檢定」（robustness check）的實際操作。</div>
+        </div>
+        <div class="qa__item">
+          <div class="qa__q">那我們現在該怎麼辦？</div>
+          <div class="qa__a">此模組的目的<strong>不在行動方案</strong>，而在建立「看見—理解—感受」的認識論基礎。行動方案留給模組五（行為改變）。此時若學生問，可回應：「我們先讓自己成為一個『看得見氣候變遷』的人，再來談『做什麼』。」——此即 Ojala（2012）賦能式教育的順序。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assess">
+      <h2>五、評量建議</h2>
+
+      <h3>5.1 形成性評量（課中）</h3>
+      <p>每組在剪刀效應圖上<strong>標出兩個年份</strong>：一個是「氣溫與花期同步變化」的年份、一個是「兩者不同步」的年份。並解釋為何會不同步（答：自然變異 / 單年雜訊）。</p>
+
+      <h3>5.2 總結性評量（課後）</h3>
+      <p>請學生自選下列一題繳交 800 字短文：</p>
+      <ol>
+        <li><strong>資料批判題</strong>：篩選 1800 年以後的資料重跑迴歸（教師提供程式碼片段），說明 β 值變化的原因。</li>
+        <li><strong>文化詮釋題</strong>：從《萬葉集》或《源氏物語》中找一段與櫻花時序相關的文字，討論其與本模組資料所呈現之現象的異同。</li>
+        <li><strong>政策推論題</strong>：若京都市府委託你規劃 2030 年的花見祭活動，你會如何依照本模組的推論結果建議活動日期？有何風險？</li>
+      </ol>
+    </section>
+
+    <section id="further">
+      <h2>六、延伸閱讀（教師自修）</h2>
+      <ul>
+        <li>Aono, Y., &amp; Kazui, K. (2008). Phenological data series of cherry tree flowering in Kyoto, Japan, and its application to reconstruction of springtime temperatures since the 9th century. <em>International Journal of Climatology, 28</em>(7), 905–914.</li>
+        <li>Cunsolo, A., &amp; Ellis, N. R. (2018). Ecological grief as a mental health response to climate change-related loss. <em>Nature Climate Change, 8</em>(4), 275–281.</li>
+        <li>Primack, R. B., Higuchi, H., &amp; Miller-Rushing, A. J. (2009). The impact of climate change on cherry trees and other species in Japan. <em>Biological Conservation, 142</em>(9), 1943–1949.</li>
+        <li>Ojala, M. (2012). Hope and climate change: The importance of hope for environmental engagement among young people. <em>Environmental Education Research, 18</em>(5), 625–642.</li>
+      </ul>
+
+      <blockquote>
+        <strong>教學者自我提醒</strong>：本模組的核心不是教 Python，而是教「如何在一張雙軸圖前保持清醒」。
+        若整堂課下來，學生只記得「β = −6.5」卻忘了為什麼這個數字令人心疼，那就是本末倒置。
+      </blockquote>
+    </section>
+
+  </article>
+</section>
+
+<section class="code-section">
+  <div class="code-section__inner">
+    <div class="code-section__head">
+      <h2>配套程式碼</h2>
+      <span class="src">CC BY 4.0 · Python 3.10+</span>
+    </div>
+
+    <div class="dl-row">
+      <a class="dl-card" href="assets/code/module1_kyoto_sakura.py" download>
+        <div class="dl-label">本模組獨立檔案</div>
+        <div class="dl-name">module1_kyoto_sakura.py</div>
+        <div class="dl-meta">下載資料、計算 OLS 與相關係數、輸出剪刀效應圖。約 22 KB · 含完整中文註解</div>
+        <div class="dl-cta">下載 .py 檔 ↓</div>
+      </a>
+      <a class="dl-card" href="assets/code/appendix_full_code.py" download>
+        <div class="dl-label">論文附錄二（整合版）</div>
+        <div class="dl-name">appendix_full_code.py</div>
+        <div class="dl-meta">含全部 4 個模組可執行程式；可只跑指定模組（python ... 1）。約 39 KB</div>
+        <div class="dl-cta">下載完整附錄 ↓</div>
+      </a>
+    </div>
+
+    <details class="code-preview">
+      <summary>
+        <span class="snippet-title">關鍵片段：OLS 迴歸分析（含教學提示輸出）</span>
+        <span class="snippet-meta">module1_kyoto_sakura.py · 第 460–502 行</span>
+      </summary>
+<pre><code><span class="kw">def</span> regression_analysis(sub: pd.DataFrame) -> <span class="kw">None</span>:
+    <span class="str">"""簡單與多元 OLS 迴歸；係數、標準誤、R²、Durbin-Watson 一併輸出。"""</span>
+    <span class="com"># (A) 簡單線性：盛開日 ~ 溫度異常</span>
+    X1 = sm.add_constant(sub[<span class="str">"temp_anomaly"</span>])
+    m1 = sm.OLS(sub[<span class="str">"doy"</span>], X1).fit()
+    print(m1.summary())
+
+    <span class="com"># (B) 多元：盛開日 ~ 溫度異常 + CO₂</span>
+    X2 = sm.add_constant(sub[[<span class="str">"temp_anomaly"</span>, <span class="str">"co2_ppm"</span>]])
+    m2 = sm.OLS(sub[<span class="str">"doy"</span>], X2).fit()
+    print(m2.summary())
+
+    <span class="com"># 教學重點提示</span>
+    b1 = m1.params[<span class="str">"temp_anomaly"</span>]
+    print(<span class="str">f"1. 溫度每上升 1°C，盛開日提前約 {abs(b1):.1f} 天"</span>)
+    print(<span class="str">f"   （β₁ = {b1:+.2f}，p = {m1.pvalues['temp_anomaly']:.2e}，R² = {m1.rsquared:.3f}）"</span>)
+    print(<span class="str">f"2. 模型 2 加入 CO₂ 後 R² 從 {m1.rsquared:.3f} 變為 {m2.rsquared:.3f}"</span>)
+    <span class="kw">if</span> m2.rsquared_adj &lt; m1.rsquared_adj + <span class="num">0.01</span>:
+        print(<span class="str">"   → 調整 R² 幾乎沒變化：溫度與 CO₂ 高度共線，CO₂ 的邊際貢獻有限"</span>)
+    print(<span class="str">"3. 請學生思考："</span>)
+    print(<span class="str">"   (a) 盛開日是氣候『結果』，CO₂ 是氣候『驅動力』，中間機制是什麼？"</span>)
+    print(<span class="str">"   (b) Pearson r 與 Spearman ρ 差距大不大？關係是否線性？"</span>)
+    print(<span class="str">"   (c) 1940–1970 年全球溫度曾短暫停滯，櫻花資料有跟著反映嗎？"</span>)
+</code></pre>
+    </details>
+  </div>
+</section>
+
+<nav class="module-foot">
+  <div class="module-foot__inner">
+    <a class="nav-card prev" href="index.html">
+      <div class="dir"><span class="arr">←</span> 返回</div>
+      <div class="title">課程首頁</div>
+    </a>
+    <a class="nav-card next" href="module2.html">
+      <div class="dir">下一模組 <span class="arr">→</span></div>
+      <div class="title">模組二｜勃艮第葡萄</div>
+    </a>
+  </div>
+</nav>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="quote">「資料並非自然存在，而是有人願意花一生去維護。」</div>
+    <div class="meta">
+      <strong>從櫻花早開到夏季缺電</strong>
+      氣候變遷通識教學設計<br>
+      模組一・京都櫻花
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

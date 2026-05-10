@@ -1,0 +1,50 @@
+{
+  "module1": {
+    "data_span": "812–2015",
+    "n_records": 827,
+    "n_regression": 132,
+    "beta_days_per_C": -9.53,
+    "r_squared": 0.323,
+    "pearson_r": -0.568,
+    "spearman_rho": -0.56,
+    "mean_doy_pre1880": 105.2,
+    "mean_doy_last30": 96.5,
+    "shift_days": 8.7,
+    "overlap_n": 132
+  },
+  "module2": {
+    "data_span": "1370–2002",
+    "n_records": 628,
+    "mean_pre1988": 271.0,
+    "mean_post1988": 263.5,
+    "shift_days": 7.4,
+    "t_value": 7.91,
+    "p_value": 1.4306128624985912e-07,
+    "cohens_d": 0.8,
+    "cusum_breakpoint": 1989
+  },
+  "module4": {
+    "data_span": "1979–2025",
+    "n_records": 47,
+    "first_year": 1979,
+    "first_extent": 7.05,
+    "latest_year": 2025,
+    "latest_extent": 4.75,
+    "decline_pct": -32.6,
+    "slope_per_decade": -0.761,
+    "r_squared": 0.802,
+    "ice_free_extrapolation": 2066
+  },
+  "module5": {
+    "data_span": "1982–2025",
+    "n_records": 44,
+    "first_year": 1982,
+    "first_peak_mw": 6918,
+    "first_margin_pct": 26.8,
+    "latest_year": 2025,
+    "latest_peak_mw": 40752,
+    "latest_margin_pct": 14.2,
+    "peak_growth_pct": 489.1,
+    "margin_change_pct": -12.6
+  }
+}
