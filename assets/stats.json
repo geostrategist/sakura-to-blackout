@@ -23,6 +23,27 @@
     "cohens_d": 0.8,
     "cusum_breakpoint": 1989
   },
+  "module3": {
+    "data_span": "2008–2023",
+    "n_months": 192,
+    "county": "臺南市（本土）",
+    "total_cases": 45856,
+    "max_month_cases": 12814,
+    "max_month": "2015-09",
+    "pearson_r": 0.135,
+    "spearman_rho": 0.072,
+    "ols_r2": 0.018,
+    "ols_slope": 51.8,
+    "gam_r2": 0.033,
+    "gam_peak_temp": 27.4,
+    "bin_means": {
+      "16-20": 1.6,
+      "20-24": 11.3,
+      "24-26": 137.7,
+      "26-28": 670.1,
+      "28-31": 313.5
+    }
+  },
   "module4": {
     "data_span": "1979–2025",
     "n_records": 47,

@@ -29,17 +29,18 @@
       <a href="index.html">首頁</a><span>/</span><a href="index.html#modules">模組</a><span>/</span>模組三
     </div>
     <div class="module-hero__num"><span class="num">03</span> 非線性 · 統計失靈</div>
-    <h1>台灣登革熱<br>當線性假設崩潰</h1>
+    <h1>台灣登革熱<br>當線性的眼睛失明</h1>
     <p class="tagline">
-      當溫濕度突破閾值，蟲媒族群以非線性方式爆發——
-      OLS 直線會嚴重低估高溫區的傳播風險。
-      這是統計方法在氣候敏感型公衛資料上的邊界教學。
+      同一份台南本土疫情資料，OLS 線性迴歸算出近乎為零的相關（r ≈ 0.14），
+      會讓你判定「溫度與登革熱無關」；但 GAM 在同一份資料上畫出一條清楚的<strong>倒 U</strong>——
+      16–20°C 月均僅 1.6 例，26–28°C 暴增到 670 例。
+      這個模組教的不是「氣候很可怕」，而是<strong>用錯模型，資料就會對你說謊</strong>。
     </p>
     <div class="module-hero__facts">
-      <div class="fact"><div class="label">配套狀態</div><div class="value">概念示意圖已備 · 教師指引建置中</div></div>
-      <div class="fact"><div class="label">統計結構</div><div class="value">非線性 · GAM vs OLS</div></div>
-      <div class="fact"><div class="label">資料源</div><div class="value">疾管署登革熱資料庫（待整合）</div></div>
-      <div class="fact"><div class="label">情意定位</div><div class="value">文化憂鬱 → 物理衝擊的橋接</div></div>
+      <div class="fact"><div class="label">課程時長</div><div class="value">90–100 分鐘</div></div>
+      <div class="fact"><div class="label">技術重點</div><div class="value">OLS vs GAM · B-spline 樣條 · 相關係數的盲點</div></div>
+      <div class="fact"><div class="label">資料源</div><div class="value">疾管署登革熱 + NASA POWER（台南）</div></div>
+      <div class="fact"><div class="label">配套程式</div><div class="value">module3_dengue_gam.py</div></div>
     </div>
   </div>
 </section>
@@ -48,79 +49,307 @@
   <div class="data-section__inner">
 
     <div class="data-section__head">
-      <h2>概念示意：GAM 看見的、OLS 看不見的</h2>
-      <span class="src">課程示意圖 · 對照疾管署 2007–2015 資料趨勢</span>
+      <h2>真實資料：r≈0.14 的線性相關，藏著一條清楚的倒 U</h2>
+      <span class="src">疾管署登革熱開放資料 + NASA POWER 台南月均溫 · 即時下載計算</span>
     </div>
 
     <div class="figure-block">
       <img class="figure-block__image"
            src="assets/figures/fig3_dengue_gam.png"
-           alt="登革熱傳播力與氣溫的非線性關係：GAM 曲線 vs OLS 直線">
+           alt="台南本土登革熱月病例 × 月均溫：OLS 近水平直線 vs GAM 倒 U 曲線，與分箱均值長條">
       <div class="figure-block__caption">
-        <div class="label">圖三｜非線性關係</div>
+        <div class="label">圖三｜非線性的統計失靈</div>
         <div class="text">
-          左圖：GAM（紅色 S 曲線）正確刻劃登革熱在 25–32°C 高風險溫度帶的爆發特性；
-          OLS（藍色虛線）只能讀出溫和上升趨勢，會嚴重低估高溫區的真實風險。
-          右圖：台南夏季平均氣溫 vs 感染人數（2007–2015），點群分布支持非線性關係。
+          左圖：藍色虛線是 OLS 線性擬合（近乎水平，R²=0.018）；紅色實線是 GAM 非線性擬合，
+          清楚呈現峰值約 27.4°C、之後回落的倒 U。2015 台南大爆發單月達 12,814 例（超出 y 軸裁切範圍）。
+          右圖：分箱均值——傳播力像「開關」，從 16–20°C 的 1.6 例，到 26–28°C 的 670 例，再到高溫帶回落。
+          兩張圖用真實的台南本土疫情，從觀測端重現了病媒蚊的「最適溫度」。
         </div>
       </div>
     </div>
 
     <div class="headline-stat">
-      <div class="headline-stat__value">25–32<span class="unit">°C</span></div>
+      <div class="headline-stat__value">r = 0.14</div>
       <div class="headline-stat__text">
-        登革熱傳播力的<strong>高風險溫度帶</strong>。低於此區間時病媒蚊難以繁殖，
-        高於 35°C 後病媒壽命反而縮短——這是典型的「鐘形曲線」反應，
-        而 OLS 線性迴歸完全無法捕捉。
+        台南本土登革熱與月均溫的<strong>線性</strong>相關係數，幾乎是零。
+        只看這個數字會誤判「溫度與疫情無關」——但分箱與 GAM 都顯示一條清楚的倒 U。
+        <strong>關係不是不存在，而是不是直線</strong>：OLS 看不見駝峰，因為升段與降段的斜率正負相反、在線性模型裡相互抵消。
       </div>
     </div>
 
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">傳播力閾值</div>
-        <div class="stat-value">18<span class="unit">°C</span></div>
-        <div class="stat-note">低於此溫度，傳播力 ≈ 0</div>
+        <div class="stat-label">觀測樣本</div>
+        <div class="stat-value">192<span class="unit">個月</span></div>
+        <div class="stat-note">2008–2023 台南本土，共 45,856 例</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">爆發峰值</div>
-        <div class="stat-value">~32<span class="unit">°C</span></div>
-        <div class="stat-note">高風險帶上緣，傳播力最大</div>
+        <div class="stat-label">線性 → 非線性</div>
+        <div class="stat-value">0.018 → 0.033</div>
+        <div class="stat-note">OLS R² 幾乎為零；GAM 才看見結構</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">高溫衰減</div>
-        <div class="stat-value">&gt; 35<span class="unit">°C</span></div>
-        <div class="stat-note">病媒壽命縮短，傳播下降</div>
+        <div class="stat-label">GAM 峰值溫度</div>
+        <div class="stat-value">27.4<span class="unit">°C</span></div>
+        <div class="stat-note">之後回落 → 倒 U；與 Mordecai 2017 的最適溫度吻合</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">統計教訓</div>
-        <div class="stat-value">非線性</div>
-        <div class="stat-note">用 OLS 會讀錯整個故事</div>
+        <div class="stat-label">傳播力「開關」</div>
+        <div class="stat-value">2 → 670</div>
+        <div class="stat-note">16–20°C vs 26–28°C 的月均病例，差約 350 倍</div>
       </div>
     </div>
 
   </div>
 </section>
 
-<main class="pending-page">
-  <span class="badge">完整教師指引建置中</span>
-  <div class="placeholder-card">
-    <p style="margin-top:0;"><strong>規劃中的學習成果</strong></p>
-    <ul>
-      <li>從南部登革熱年案例看「閾值反應」與漸進趨勢的差異</li>
-      <li>引入廣義加成模型（GAM）與分段迴歸的概念</li>
-      <li>討論統計侷限與風險溝通：當模型「不準」時，公衛決策該如何處理？</li>
-      <li>連結 Mochizuki &amp; Bryan（2015）的氣候—健康—行為三維框架</li>
-    </ul>
+<section class="mcontent">
 
-    <p style="margin-top:24px;"><strong>預計授課排序</strong></p>
-    <p>銜接於模組二（歷史斷層）之後、模組四（死亡螺旋）之前。
-    課程整體弧線中位於「文化憂鬱 → 物理衝擊」之間的橋接點，
-    將公衛尺度的氣候反應引入學生的視野。</p>
+  <aside class="toc">
+    <span class="toc__label">本頁章節</span>
+    <a href="#position">一、教學定位</a>
+    <a href="#prep">二、課堂前置準備</a>
+    <a href="#tempo">三、課堂節奏</a>
+    <a href="#concept">四、關鍵統計概念</a>
+    <a href="#moment">五、教學關鍵時刻</a>
+    <a href="#qa">六、常見學生提問</a>
+    <a href="#assess">七、評量建議</a>
+    <a href="#further">八、延伸閱讀</a>
+  </aside>
 
-    <p style="margin-top:24px;"><strong>狀態</strong>：教師指引、配套程式與資料源評估皆尚待建置；
-    目前已備有上方概念示意圖。短學期（12–14 週）授課可暫略本模組，由現有四個模組組成完整教學弧線。</p>
+  <article class="prose">
+
+    <section id="position">
+      <h2>一、本模組的教學定位</h2>
+      <table>
+        <thead>
+          <tr><th>面向</th><th>模組一（京都櫻花）</th><th>模組二（勃艮第葡萄）</th><th>模組三（台灣登革熱）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>統計結構</strong></td><td>漸進趨勢</td><td>結構斷層</td><td><strong>非線性閾值（倒 U）</strong></td></tr>
+          <tr><td><strong>核心方法</strong></td><td>OLS、相關係數</td><td>t 檢定、CUSUM</td><td><strong>OLS vs GAM、相關係數的盲點</strong></td></tr>
+          <tr><td><strong>視覺隱喻</strong></td><td>剪刀效應</td><td>歷史斷層</td><td><strong>看不見的駝峰</strong></td></tr>
+          <tr><td><strong>情意定位</strong></td><td>浪漫入口</td><td>文化憂鬱</td><td><strong>文化憂鬱 → 物理衝擊的橋接</strong></td></tr>
+        </tbody>
+      </table>
+
+      <blockquote>
+        <strong>一句話定位</strong>：這是全課程唯一的「統計方法論」模組。它教學生的不是「氣候很可怕」，
+        而是「<strong>不要相信你沒有檢查過形狀的相關係數</strong>」。前兩個模組用圖打動人心，
+        唯獨這一個模組，要學生<strong>對圖、對統計量保持戒心</strong>——尤其對那些「只報告一個相關係數、卻從不給你看散點圖」的論文與新聞。
+      </blockquote>
+    </section>
+
+    <section id="prep">
+      <h2>二、課堂前置準備</h2>
+
+      <h3>2.1 環境</h3>
+      <p>與前兩模組相同。Colab 首次執行：</p>
+      <pre><code>!apt-get install -y fonts-noto-cjk -q     <span class="com"># 中文字型（裝完需 Runtime → Restart）</span>
+!pip install pygam -q                      <span class="com"># 選用；不裝也能跑（自動回退 statsmodels）</span></code></pre>
+      <p>本模組刻意設計成「<strong>有 pygam 就用 pygam，沒有就用 statsmodels 的 GLMGam + B-spline</strong>」，
+      兩者結果在教學上等價。這本身就是一個教學點：同一個統計概念（平滑樣條），可以有很多種實作工具。</p>
+
+      <h3>2.2 資料來源說明</h3>
+      <ul>
+        <li><strong>登革熱</strong>：衛福部疾病管制署「登革熱每日確定病例」開放資料（<code>Dengue_Daily.csv</code>，約 18 MB，1998 迄今逐案）。本模組篩選<strong>本土病例 × 居住台南市</strong>，依「發病日」聚合為月病例數。授權為政府資料開放授權條款第 1 版。</li>
+        <li><strong>氣溫</strong>：NASA POWER 的 T2M（地表 2 公尺月均溫），台南座標 (22.99°N, 120.21°E)，無需金鑰，底層為 MERRA-2 再分析資料。</li>
+        <li><strong>合併</strong>：兩個異質資料源以「年-月」為鍵值合併（2008–2023，共 192 個月）。這個合併動作本身，就是資料識讀「使用資料（Using data）」能力域的核心練習。</li>
+      </ul>
+
+      <h3>2.3 為什麼用台南？</h3>
+      <ul>
+        <li>台南是 <strong>2015 年台灣登革熱大爆發的震央</strong>：當年單一縣市本土病例超過 2.2 萬例，本資料中單月最高出現在 2015 年 9 月，達 <strong>12,814 例</strong>。</li>
+        <li>選用單一縣市的本土序列，能讓「氣溫—傳播」訊號不被跨縣市異質性稀釋，也讓台灣學生對「自己島上、不久前才發生」的疫情產生切身感。</li>
+        <li>進階學生可改 <code>COUNTY</code> 變數，比較高雄、屏東，或改成全台彙整，觀察形狀如何變化。</li>
+      </ul>
+    </section>
+
+    <section id="tempo">
+      <h2>三、課堂節奏建議（90 分鐘版）</h2>
+      <table>
+        <thead>
+          <tr><th>時段</th><th>內容</th><th>教學重點</th><th>對應程式</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0–10 分</td><td>場景設定</td><td>播放 2015 台南登革熱新聞片段；提問「氣溫越高，登革熱就越嚴重，對嗎？」先讓學生投票</td><td>—</td></tr>
+          <tr><td>10–20 分</td><td>連結前模組</td><td>回顧模組一（漸進）、模組二（斷層）：「我們看過兩種形狀了。今天這一種，會騙過你的直覺，也會騙過電腦」</td><td>—</td></tr>
+          <tr><td>20–35 分</td><td><strong>資料合併實作</strong></td><td>學生<strong>親自執行</strong> <code>build_dataset()</code>，觀察疾管署 18 MB 資料下載、本土篩選、與 NASA 氣溫的年-月合併</td><td>第 1、2 節</td></tr>
+          <tr><td>35–50 分</td><td>先跑 OLS</td><td>看到 <strong>R²≈0.02、Pearson r≈0.14</strong>。提問：「電腦說溫度幾乎不影響疫情。你相信嗎？」</td><td>第 3 節</td></tr>
+          <tr><td>50–65 分</td><td><strong>再跑 GAM</strong></td><td>同一份資料，GAM 畫出清楚的<strong>倒 U</strong>（峰值 ≈27.4°C）；分箱均值 2→11→138→670→314。震撼時刻</td><td>第 4、5 節</td></tr>
+          <tr><td>65–80 分</td><td>解讀雙圖</td><td>左圖（散點＋兩條擬合線）→ 右圖（分箱長條）。「線性的眼睛」看不見駝峰</td><td>第 6 節</td></tr>
+          <tr><td>80–90 分</td><td>收束與誠實</td><td>強調：即使 GAM 的 R² 也只有 0.03——氣溫是重要但非唯一因素。預告模組四：「換你親手把崩潰畫出來」</td><td>第 8 節</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="concept">
+      <h2>四、關鍵統計概念之淺白解釋</h2>
+
+      <h3>4.1 什麼是 GAM（廣義加成模型）？</h3>
+      <ul>
+        <li><strong>直覺</strong>：OLS 強迫你用「一條直線」描述關係；GAM 讓資料自己決定曲線的彎法——它在每一小段溫度區間用平滑的樣條（spline）接合，最後拼成一條「會轉彎的線」。</li>
+        <li><strong>與多項式迴歸的差別</strong>：多項式是「全域硬塞一個公式」；GAM 是「局部彈性、整體平滑」，比較不會被單一極端值拉歪。</li>
+        <li><strong>教學比喻</strong>：OLS 像一把直尺，你只能畫直線；GAM 像一條可彎的雲尺（French curve），資料的形狀到哪，線就跟到哪。</li>
+      </ul>
+
+      <h3>4.2 相關係數的盲點：r ≈ 0 的兩種完全不同意思</h3>
+      <ul>
+        <li>Pearson r 衡量的是「<strong>線性</strong>」關聯。</li>
+        <li>一個<strong>完美的倒 U</strong>（例如 y = −(x−5)²）算出來的 Pearson r <strong>接近 0</strong>——但 x 與 y 顯然密切相關。</li>
+        <li>所以 <strong>r ≈ 0 有兩種互斥的可能</strong>：(1) 真的沒關係；(2) 有關係，但不是直線。<strong>只看 r 而不看散點圖，你永遠分不出是哪一種。</strong></li>
+        <li>本模組的真實數據正是第 (2) 種：r=0.135、OLS R²=0.018，幾乎為零；但分箱與 GAM 都顯示一條清楚的駝峰。</li>
+      </ul>
+
+      <h3>4.3 什麼是「閾值反應」與「最適溫度」？</h3>
+      <ul>
+        <li><strong>太冷</strong>（&lt; 約 18–20°C）：病媒蚊發育與病毒複製近乎停滯 → 傳播力 ≈ 0（資料中 16–20°C 月均僅 1.6 例）。</li>
+        <li><strong>最適帶</strong>（約 26–29°C）：傳播力最大（資料中 26–28°C 月均高達 670 例）。</li>
+        <li><strong>過熱</strong>（&gt; 約 30°C）：蚊蟲壽命縮短、病毒複製受抑，傳播力反而下降（資料中 28–31°C 回落至 314 例）。</li>
+        <li>這條「先升後降」的曲線，與 Mordecai 等人（2017）以機制模型推得的「埃及斑蚊傳播最適溫度約 29°C」高度一致——我們用台南的真實病例，從觀測端重現了實驗室端的結論。</li>
+      </ul>
+    </section>
+
+    <section id="moment">
+      <h2>五、教學關鍵時刻：那條「電腦看不見的駝峰」</h2>
+      <p>這是整堂課的高潮。建議教師預留 10–15 分鐘現場演示，並刻意製造「反轉」：</p>
+      <ol>
+        <li><strong>先讓電腦說謊</strong>。執行 OLS，把 <code>R² = 0.018</code>、<code>Pearson r = 0.135</code> 投影到大螢幕。問全班：「如果你是只會跑迴歸、不畫圖的研究助理，你會在報告裡寫什麼？」——多數學生會說「溫度與登革熱幾乎無關」。</li>
+        <li><strong>再讓資料說話</strong>。執行分箱均值，把 <code>2 → 11 → 138 → 670 → 314</code> 這串數字念出來。全班會立刻發現：明明差超過 300 倍，怎麼可能「無關」？</li>
+        <li><strong>點破機制</strong>。畫出 GAM 曲線。解釋：OLS 之所以失明，是因為它只會問「整體而言，溫度越高病例越多嗎？」而倒 U 的左半（升）與右半（降）<strong>斜率正負相反，在線性模型裡相互抵消</strong>，於是 OLS 得到一條近乎水平的線，回報「無關」。</li>
+      </ol>
+      <blockquote>
+        <strong>教學啟發（板書三句）</strong><br>
+        「<strong>相關係數低，不代表沒有關係，可能只代表關係不是直線。</strong>」<br>
+        「<strong>先畫散點圖，再算統計量</strong>——這是資料工作者的第一條紀律。」<br>
+        「<strong>模型是一副眼鏡。戴錯眼鏡，再清楚的東西你也看不見。</strong>」
+      </blockquote>
+      <p>這正呼應 Van Audenhove（2020）所稱「批判資料素養」：資料與模型都不是中立的，它們各自決定了「你被允許看見什麼形狀」。</p>
+    </section>
+
+    <section id="qa">
+      <h2>六、常見學生提問與建議回應</h2>
+      <div class="qa">
+        <div class="qa__item">
+          <div class="qa__q">既然 GAM 比較準，為什麼大家還在用 OLS？</div>
+          <div class="qa__a">
+            OLS 簡單、可解釋、在「關係真的接近線性」時非常好用，而且它的係數有清楚的因果語意（「每升 1°C，平均多 X 例」）。
+            GAM 彈性大但較難用一個數字總結，也較容易過度貼合雜訊。重點不是「GAM 永遠比較好」，而是「<strong>先看形狀，再選工具</strong>」。
+          </div>
+        </div>
+        <div class="qa__item">
+          <div class="qa__q">為什麼連 GAM 的 R² 也只有 0.03？這樣還能下結論嗎？</div>
+          <div class="qa__a">
+            問得非常好，這是本模組最誠實的部分。登革熱爆發是多因子事件：降雨與積水容器、人口移動、前一年的群體免疫、孳生源清除、輸入病例的「引信」效應……氣溫只是其中之一。
+            我們的結論不是「氣溫決定疫情」，而是「<strong>氣溫與傳播的關係是非線性的，而這個非線性連微弱的線性訊號都會被 OLS 抹平</strong>」。
+            誠實表述（「重要但非唯一」）比聳動表述（「氣候害死多少人」）更有教育價值。
+          </div>
+        </div>
+        <div class="qa__item">
+          <div class="qa__q">同月的氣溫和病例對比，會不會有「時間差」問題？</div>
+          <div class="qa__a">
+            會，而且很重要。台灣登革熱高峰在秋季（9–11 月），但氣溫高峰在 7 月。「病媒蚊孳生 → 叮咬 → 潛伏 → 發病」需要數週。
+            進階練習：把氣溫 <code>shift(1)</code> 或 <code>shift(2)</code> 個月再比對，整體相關會明顯增強（OLS R² 從 0.02 升到約 0.15）。這是「落後效應」的絕佳教材。
+          </div>
+        </div>
+        <div class="qa__item">
+          <div class="qa__q">這跟氣候變遷有什麼關係？</div>
+          <div class="qa__a">
+            直接關係是：當台灣的「最適傳播溫度帶」（約 26–29°C）涵蓋的月份隨暖化而<strong>變多、變長、往北擴</strong>，登革熱的「可傳播窗口」就會拉長、地理範圍北移。
+            模組三教的非線性思維，正是理解「為什麼暖化幾度，疫情風險可能跳一階」的關鍵。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assess">
+      <h2>七、評量建議</h2>
+
+      <h3>7.1 形成性評量（課中）</h3>
+      <p>請學生在右圖（分箱長條）上<strong>標出「開關打開」的那一個溫度帶</strong>，並用一句話解釋：「為什麼 24°C 以下幾乎沒有病例，26–28°C 卻暴增到 670 例？」</p>
+
+      <h3>7.2 總結性評量（課後）</h3>
+      <p>三擇一繳交 800–1,000 字短文：</p>
+      <ol>
+        <li><strong>統計素養題</strong>：自己造一組「完美倒 U」的假資料（例如 21 個點，y = −(x−5)²），計算它的 Pearson r 與 OLS R²。說明為什麼會得到接近 0 的值，並用這個例子向朋友解釋「r=0 的兩種意思」。</li>
+        <li><strong>落後效應題</strong>：修改程式，將氣溫 <code>shift(1)</code>、<code>shift(2)</code>、<code>shift(3)</code> 個月後分別與病例比對，列出三者的 OLS R²。解釋為何「落後 1–2 個月」會讓相關增強，並連結登革熱的傳播時間鏈。</li>
+        <li><strong>跨模組整合題</strong>：把模組一（漸進剪刀）、模組二（結構斷層）、模組三（非線性閾值）三種統計形狀並列。各舉一個「你生活中可能因為用錯模型而誤判」的例子（如：考試成績、體重、社群追蹤數、投資報酬），說明若用錯形狀會得到什麼錯誤結論。</li>
+      </ol>
+    </section>
+
+    <section id="further">
+      <h2>八、延伸閱讀</h2>
+      <ul>
+        <li>Mordecai, E. A., et al. (2017). Detecting the impact of temperature on transmission of Zika, dengue, and chikungunya using mechanistic models. <em>PLoS Neglected Tropical Diseases, 11</em>(4), e0005568.</li>
+        <li>Naish, S., Dale, P., Mackenzie, J. S., McBride, J., Mengersen, K., &amp; Tong, S. (2014). Climate change and dengue: a critical and systematic review of quantitative modelling approaches. <em>BMC Infectious Diseases, 14</em>, 167.</li>
+        <li>Hastie, T. J., &amp; Tibshirani, R. J. (1990). <em>Generalized Additive Models</em>. Chapman &amp; Hall/CRC.</li>
+        <li>Anscombe, F. J. (1973). Graphs in statistical analysis. <em>The American Statistician, 27</em>(1), 17–21.（「先畫圖再算統計量」的經典）</li>
+        <li>衛生福利部疾病管制署（2016）。2015 年國內登革熱疫情回顧。疾管署統計資料。</li>
+        <li>Van Audenhove, L., Van den Broeck, W., &amp; Mariën, I. (2020). Data literacy and education. In <em>The Routledge Handbook of Critical Data Studies</em>.</li>
+      </ul>
+
+      <blockquote>
+        <strong>教學者自我提醒</strong>：模組三是全課程的「方法論良心」。當學生離開教室時，
+        如果他學會了一句話「<strong>先讓我看看散點圖</strong>」，這個模組就成功了。
+      </blockquote>
+    </section>
+
+  </article>
+</section>
+
+<section class="code-section">
+  <div class="code-section__inner">
+    <div class="code-section__head">
+      <h2>配套程式碼</h2>
+      <span class="src">CC BY 4.0 · Python 3.10+ · statsmodels GLMGam（或 pygam）· 即時下載真實資料</span>
+    </div>
+
+    <div class="dl-row">
+      <a class="dl-card" href="assets/code/module3_dengue_gam.py" download>
+        <div class="dl-label">本模組獨立檔案</div>
+        <div class="dl-name">module3_dengue_gam.py</div>
+        <div class="dl-meta">下載疾管署登革熱 + NASA POWER 台南氣溫、年-月合併、OLS vs GAM 對比、分箱均值。pygam 缺席時自動回退 statsmodels。約 18 KB</div>
+        <div class="dl-cta">下載 .py 檔 ↓</div>
+      </a>
+      <a class="dl-card" href="assets/code/appendix_full_code.py" download>
+        <div class="dl-label">論文附錄二（整合版）</div>
+        <div class="dl-name">appendix_full_code.py</div>
+        <div class="dl-meta">論文原附錄含模組一、二、四、五；模組三為本網站新建之延伸模組，請以左側獨立檔案執行。約 39 KB</div>
+        <div class="dl-cta">下載完整附錄 ↓</div>
+      </a>
+    </div>
+
+    <details class="code-preview">
+      <summary>
+        <span class="snippet-title">關鍵片段：GAM 擬合（pygam 優先，statsmodels 自動回退）</span>
+        <span class="snippet-meta">module3_dengue_gam.py · 第 4 節</span>
+      </summary>
+<pre><code><span class="kw">def</span> fit_gam(df, grid):
+    <span class="str">"""
+    對 cases ~ s(temp) 擬合廣義加成模型，回傳 (grid 上的預測, pseudo-R²)。
+    優先用 pygam；缺席則回退 statsmodels 的 GLMGam + 三次 B-spline。
+    """</span>
+    x = df[<span class="str">"temp"</span>].values
+    y = df[<span class="str">"cases"</span>].values
+    <span class="kw">try</span>:
+        <span class="kw">from</span> pygam <span class="kw">import</span> LinearGAM, s
+        gam = LinearGAM(s(<span class="num">0</span>, n_splines=<span class="num">8</span>)).fit(x[:, <span class="kw">None</span>], y)
+        pred = gam.predict(grid[:, <span class="kw">None</span>])
+        fitted = gam.predict(x[:, <span class="kw">None</span>])
+    <span class="kw">except</span> Exception:
+        <span class="kw">from</span> statsmodels.gam.api <span class="kw">import</span> GLMGam, BSplines
+        bs = BSplines(x[:, <span class="kw">None</span>], df=[<span class="num">6</span>], degree=[<span class="num">3</span>])
+        gam = GLMGam(y, exog=np.ones((len(y), <span class="num">1</span>)), smoother=bs).fit()
+        params = np.asarray(gam.params)
+        pred = params[<span class="num">0</span>] + bs.transform(grid[:, <span class="kw">None</span>]) @ params[<span class="num">1</span>:]
+        fitted = np.asarray(gam.fittedvalues)
+    ss_res = float(np.sum((y - fitted) ** <span class="num">2</span>))
+    ss_tot = float(np.sum((y - y.mean()) ** <span class="num">2</span>))
+    <span class="kw">return</span> pred, <span class="num">1</span> - ss_res / ss_tot
+</code></pre>
+    </details>
   </div>
-</main>
+</section>
 
 <nav class="module-foot">
   <div class="module-foot__inner">
@@ -137,7 +366,7 @@
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <div class="quote">「當問題本身變了，指標也必須跟著變。」</div>
+    <div class="quote">「相關係數低，不代表沒有關係——先讓我看看散點圖。」</div>
     <div class="meta">
       <strong>從櫻花早開到夏季缺電</strong>
       氣候變遷通識教學設計<br>
